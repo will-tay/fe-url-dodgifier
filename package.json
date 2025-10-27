@@ -19,6 +19,10 @@
     "vite-plugin-solid": "^2.11.8"
   },
   "dependencies": {
+    "@modular-forms/solid": "^0.25.1",
+    "@solidjs/meta": "^0.29.4",
+    "axios": "^1.12.2",
+    "clsx": "^2.1.1",
     "solid-js": "^1.9.9"
   }
 }

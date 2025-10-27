@@ -1,15 +1,19 @@
 import type { Component } from 'solid-js';
-import { Counter } from './components/input'
+import { MetaProvider } from '@solidjs/meta';
 import { UrlDisplay } from './components/UrlDisplay'
+import { Form } from './components/Form'
+import { Title } from './components/Title'
 
 const App: Component = () => {
   return (
-    <>
-      <p class="text-4xl text-green-700 text-center py-20">Hello tailwindyy!</p>
-      <UrlDisplay />
-      <div><input placeholder="hola amigo" /></div>
-      <Counter />
-    </>
+    <MetaProvider>
+      <Title>URL Dodgifier</Title>
+      <div class="px-10">
+        <Form />
+        <p class="text-xl text-green-700 py-2 text-center">Full list of dodgey URLs</p>
+        <UrlDisplay />
+      </div>
+    </MetaProvider>
   );
 };
 

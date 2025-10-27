@@ -1,5 +1,5 @@
 import { createResource, Match, Switch } from 'solid-js';
-import { fetchDodgeyUrls } from '../../api/dodgifier';
+import { fetchDodgeyUrls } from '../api/dodgifier';
 
 export const UrlDisplay = () => {
     const [data] = createResource(fetchDodgeyUrls)

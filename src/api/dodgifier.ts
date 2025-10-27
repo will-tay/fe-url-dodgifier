@@ -2,18 +2,30 @@
 //   const response = await fetch(`http://localhost:3939/show`);
 //   return response.json();
 // }
+import axios from 'axios';
+
+const url = import.meta.env.VITE_API_URL
+console.log('url => ', url)
 
 export async function fetchDodgeyUrls() {
-  const url = "http://localhost:3939/show";
-  try {
-    const response = await fetch(url);
-    if (!response.ok) {
-      throw new Error(`Response status: ${response.status}`);
-    }
+    return await axios.get(`${url}/show`)
+        .then(function(response){
+            return response.data
+        })
+        .catch(function(error){
+            throw new Error(`Response status: ${error.status}`);
+        })
 
-    const result = await response.json();
-    return result
-  } catch (error) {
-    console.error(error.message);
-  }
+}
+
+export async function registerDodgeyUrl(urlArg: string) {
+    console.log(urlArg)
+    return await axios.get(url)
+        .then(function(response){
+            console.log(response.data)
+            return response.data
+        })
+        .catch(function(error){
+            throw new Error(`Response status: ${error.status}`);
+        })
 }
